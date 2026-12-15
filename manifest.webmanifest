@@ -1,0 +1,18 @@
+{
+  "name": "Mulai dari Mana? — Belajar Merintis Usaha",
+  "short_name": "Mulai dari Mana?",
+  "description": "Game diorama 3D tentang merintis usaha di kampung pesisir Makassar, dari ide sampai mewariskan.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1fb5a8",
+  "theme_color": "#1fb5a8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

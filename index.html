@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Mulai dari Mana? — Belajar Merintis Usaha</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1fb5a8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mulai dari Mana?">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <div class="stats">
+      <div class="kas"><span>💰</span><b id="kas">Rp 0</b></div>
+      <div class="bar" data-k="kepercayaan"><span>🤝</span><i><em></em></i></div>
+      <div class="bar" data-k="integritas"><span>⚖️</span><i><em></em></i></div>
+      <div class="bar" data-k="energi"><span>⚡</span><i><em></em></i></div>
+    </div>
+    <div class="objective">
+      <small id="chapterLabel">BAB 1</small>
+      <p id="objective"></p>
+    </div>
+    <div class="topbtns">
+      <button id="btnBook" title="Buku Catatan">📓</button>
+      <button id="btnMusic" title="Musik">🎵</button>
+      <button id="btnRetro" title="Mode tampilan">64</button>
+    </div>
+  </div>
+
+  <div id="joyZone" hidden><div id="joyBase"><div id="joyKnob"></div></div></div>
+  <div id="pad" hidden>
+    <button id="camL" title="Putar kamera (Z)">⟲</button>
+    <button id="btnAct" disabled><span>A</span></button>
+    <button id="camR" title="Putar kamera (X)">⟳</button>
+  </div>
+  <div id="prompt" hidden></div>
+
+  <div id="dialog" hidden>
+    <div class="who"><div class="portrait" id="portrait"></div><div><b id="dName"></b><small id="dRole"></small></div></div>
+    <p id="dText"></p>
+    <div id="choices"></div>
+    <div class="more" id="dMore">▼</div>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="notePaper" hidden>
+    <div class="paper" id="paperCard">
+      <span class="tape"></span>
+      <p class="kicker" id="paperKicker"></p>
+      <h4 id="paperTitle" hidden></h4>
+      <p class="ntext" id="paperText"></p>
+      <button class="big" id="paperOk">Simpan ke buku 📓</button>
+    </div>
+  </div>
+  <div id="banner" hidden><small></small><h2></h2><p></p></div>
+
+  <div id="modal" hidden><div class="sheet"><div id="modalBody"></div><button id="modalClose" class="big">Tutup</button></div></div>
+    <div id="confirmStop" hidden>
+      <div class="sheet">
+        <h3 id="stopTitle">Berhenti di sini?</h3>
+        <p id="stopText"></p>
+        <div class="row">
+          <button id="stopNo" class="big alt">KEMBALI</button>
+          <button id="stopYes" class="big danger">YA, BERHENTI</button>
+        </div>
+      </div>
+    </div>
+
+  <div id="title">
+    <h1 class="sr">Mulai dari Mana? — Belajar Merintis Usaha</h1>
+    <div id="menu">
+      <button id="btnContinue" class="big alt" disabled>LANJUTKAN<small>Belum ada progres tersimpan</small></button>
+      <button id="btnStart" class="big">MAIN DARI AWAL</button>
+      <p class="hint" id="controlsHint"></p>
+      <p class="ver">Bab 1–21 · Empat musim</p>
+    </div>
+    <div id="confirmNew" hidden>
+      <div class="sheet">
+        <h3>Mulai dari awal?</h3>
+        <p>Semua progres yang tersimpan akan hilang dan tidak bisa dikembalikan.</p>
+        <div class="row">
+          <button id="confirmNo" class="big alt">BATAL</button>
+          <button id="confirmYes" class="big danger">YA, MULAI BARU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
