@@ -171,3 +171,29 @@ button.big.danger { background: #d94a3d; box-shadow: 0 5px 0 #9c2f26; }
 #confirmStop .sheet { max-width: 440px; text-align: center; }
 #confirmStop p { margin: 8px 0 4px; line-height: 1.5; }
 #confirmStop .row button.big { min-width: 150px; margin: 14px 0 0; }
+
+/* Android dan ponsel landscape: UI mengikuti tinggi layar agar area bermain tetap lega. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  #hud { gap: 8px; padding-top: max(8px, env(safe-area-inset-top)); padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  .stats { min-width: clamp(132px, 20vw, 176px); padding: 6px 9px; gap: 3px; border-radius: 14px; }
+  .kas { font-size: clamp(14px, 2.4vh, 18px); }
+  .bar { font-size: 12px; gap: 5px; }
+  .bar i { height: 8px; }
+  .objective { max-width: min(48vw, 560px); padding: 6px 12px 7px; border-radius: 15px; }
+  .objective small { font-size: clamp(10px, 1.8vh, 12px); }
+  .objective p { margin-top: 2px; font-size: clamp(12px, 2.5vh, 15px); line-height: 1.25; }
+  .topbtns { gap: 6px; }
+  .topbtns button { min-width: clamp(36px, 7vh, 44px); height: clamp(36px, 7vh, 44px); border-radius: 13px; font-size: clamp(16px, 3vh, 20px); }
+  #joyZone { width: 38vw; height: 48vh; }
+  #joyBase { left: max(62px, 10vw); bottom: max(62px, 10vh); width: clamp(92px, 20vh, 124px); height: clamp(92px, 20vh, 124px); margin: 0; transform: translate(-50%, 50%); border-width: 3px; }
+  #joyKnob { width: 48%; height: 48%; margin: 0; transform: translate(-50%, -50%); }
+  #pad { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); gap: clamp(7px, 1.8vw, 12px); }
+  #camL, #camR { width: clamp(42px, 12vh, 54px); height: clamp(42px, 12vh, 54px); font-size: clamp(18px, 5vh, 24px); }
+  #btnAct { width: clamp(66px, 20vh, 96px); height: clamp(66px, 20vh, 96px); font-size: clamp(26px, 7vh, 34px); border-width: 4px; }
+  #prompt { bottom: clamp(90px, 24vh, 150px); font-size: clamp(13px, 2.8vh, 16px); padding: 6px 14px; }
+  #toasts { top: max(62px, 13vh); }
+  #dialog { width: min(760px, calc(100vw - 24px)); padding: 12px 16px; }
+  #dText { font-size: clamp(14px, 3vh, 18px); min-height: 0; }
+  #choices { gap: 6px; margin-top: 8px; }
+  #choices button { padding: 8px 12px; font-size: clamp(13px, 2.7vh, 16px); }
+}

@@ -1267,6 +1267,19 @@ $('controlsHint').textContent = isTouch
 const saved = loadSave();
 const hasSave = !!(saved && saved.chapter >= 2);
 function beginPlay() {
+  // Browser Android mengizinkan kunci orientasi setelah interaksi pengguna,
+  // biasanya saat halaman masuk fullscreen. Tetap lanjut bila tidak didukung.
+  if (isTouch && screen.orientation?.lock) {
+    const goLandscape = async () => {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+        await screen.orientation.lock('landscape');
+      } catch { /* Browser biasa bisa menolak fullscreen atau kunci orientasi. */ }
+    };
+    goLandscape();
+  }
   initAudio();
   sfx.select();
   $('title').hidden = true;
