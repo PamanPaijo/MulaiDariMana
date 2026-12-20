@@ -843,6 +843,7 @@ export function installBab913(api) {
     t.ending = key;
     const en = Z.ENDINGS2[key];
     await say(api.mama, en.mama);
+    await api.discuss(13);
     if (t.sold) {
       // Usaha dijual: cerita berakhir di sini.
       await say('narrator', 'Besok paginya, untuk pertama kali sejak bertahun-tahun, kau tidak punya lapak untuk dibuka.');

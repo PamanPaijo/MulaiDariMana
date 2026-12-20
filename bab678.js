@@ -517,6 +517,7 @@ export function installBab678(api) {
     S.chapter = 9;
     api.save();
     api.updateHud();
+    await api.discuss(8);
     await finalScreen(en);
     if (S.stopped) return;
     await say(api.mama, 'Istirahatlah. Besok hari baru.');

@@ -296,7 +296,7 @@ export function installBab1418(api, core) {
     await say('narrator', 'Sore itu Om Yoh menutup warung lebih awal. Dia tidak menghitung uang. Dia hanya duduk di bangku, memandangi pasar.');
     await say(yoh(), 'Nak, saya mau berhenti berdagang.');
     await say(yoh(), 'Bukan karena sakit. Badan saya masih kuat mengangkat karung, walau tidak secepat dulu.');
-    await say(yoh(), 'Bulan lalu, waktu menutup buku kas, saya sadar sesuatu. Uang saya sudah cukup sampai saya mati. Anak saya di Jakarta sudah berdiri sendiri. Dan utang budi saya ke Daeng Tompo... ternyata memang tidak pernah ditagih.');
+    await say(yoh(), 'Bulan lalu, waktu menutup buku kas, saya sadar sesuatu. Uang saya sudah cukup sampai saya mati. Anak saya di Jakarta sudah berdiri sendiri. Dan ada satu utang budi lama saya ke seseorang, dari sebelum warung ini seramai sekarang — sampai hari ini, dia tidak pernah menagihnya.');
     await say(yoh(), 'Saya merasa cukup, Nak. Bukan capek. Cukup. Sisa hari saya mau saya pakai duduk di bangku ini, menyapa orang, dan mendengarkan anak-anak muda yang bingung mulai dari mana.');
     const q = await choose('you', '(Kau bertanya...)', [
       '"Kenapa tidak menggaji orang saja, Om? Om tinggal terima setoran tiap bulan."',
@@ -418,6 +418,7 @@ export function installBab1418(api, core) {
     S.chapter = 19;
     api.save();
     api.updateHud();
+    await api.discuss(18);
     await finalScreen(en);
   }
 

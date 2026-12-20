@@ -141,8 +141,20 @@ async function pinjolPaidCheck() {
   updateHud();
 }
 
+async function discuss(n) {
+  const q = C.DISCUSS[n];
+  if (!q) return;
+  S.discussed = S.discussed || {};
+  if (S.discussed[n]) return;
+  S.discussed[n] = true;
+  save();
+  const ch = C.CHAPTERS[n];
+  await showModal(`<p style="text-align:center;font:600 13px Fredoka,sans-serif;color:#148a80;letter-spacing:.5px">BAHAN DISKUSI · BAB ${n}</p><h3 style="text-align:center;font-size:24px;margin:6px 0 16px">${ch ? ch.name : ''}</h3><p class="note" style="font-size:18px;line-height:1.55;text-align:center">${q}</p>`, 'Lanjut');
+}
+
 async function banner(n) {
   await drainNotes();
+  await discuss(n - 1);
   const ch = C.CHAPTERS[n];
   const b = $('banner');
   b.querySelector('small').textContent = ch.title;
@@ -1202,7 +1214,7 @@ function stopStory(season) {
 const api = {
   askStop, stopStory,
   mamaPay: (n) => mamaPay(n),
-  S, say, choose, slider, toast, showModal, sfx, scene, player, save, updateHud, banner, run, endScreen,
+  S, say, choose, slider, toast, showModal, sfx, scene, player, save, updateHud, banner, discuss, run, endScreen,
   spawn: (d, k) => spawn(d, k),
   omyos, basri: problemNpcs.find((n) => n.def.id === 'basri'), rahma: problemNpcs.find((n) => n.def.id === 'rahma'),
   lockService(on) {

@@ -311,7 +311,8 @@ export function installBab1921(api, core) {
   async function readLedger() {
     await say('narrator', 'Malamnya kau membuka buku kas tua itu. Angka-angka sejak 1981, tulisan rapi yang makin lama makin miring.');
     await say('narrator', 'Halaman terakhir tidak berisi angka.');
-    await say('📔 Om Yoh', '"Daeng Tompo mengampuni saya, tahun 1986. Saya tidak pernah bisa membayarnya kembali, dan dia tidak pernah meminta. Sejak itu saya berdagang sebagai orang yang utangnya sudah dihapus."');
+    await say('📔 Om Yoh', '"1986. Daeng Tompo — lunas. Tidak pernah ditagih."');
+    await say('narrator', 'Hanya satu baris itu. Tidak ada penjelasan lagi di halaman itu.');
     await say('narrator', 'Di bawahnya ada puluhan nama. Bukan pelanggan terbesar. Nama orang-orang yang pernah dia tolong, dan orang-orang yang pernah menolongnya.');
     await say('narrator', 'Di sudut bawah, ada kertas terlipat yang diselipkan. Di luarnya tertulis: "Untuk dibaca paling akhir."');
     S.flags.lipatan = true;
@@ -419,9 +420,11 @@ export function installBab1921(api, core) {
     else moments.push('Lusa hari Minggu. Adikmu sudah menyiapkan layang-layang.');
     for (const m of moments) await say('narrator', m);
     await say('narrator', 'Siang hari, saat lapak sepi, kau membuka kertas terlipat dari buku kas Om Yoh.');
+    await say('narrator', 'Ini rupanya penjelasan dari baris singkat yang kemarin kau baca di halaman terakhir.');
     await say('📔 Om Yoh', '"Untuk anak yang dulu bertanya, mulai dari mana."');
     await say('📔 Om Yoh', '"Mulailah dari tahu bahwa kau diterima. Bukan karena lapakmu, bukan karena angkamu."');
-    await say('📔 Om Yoh', '"Daeng Tompo menerima saya walau saya mencuranginya. Tapi dia sendiri bilang, dia hanya meneruskan apa yang lebih dulu dia terima: Kristus sudah membayar lunas utang kita yang tidak pernah bisa kita bayar."');
+    await say('📔 Om Yoh', '"Dulu saya mengakali timbangan, dan ketahuan. Yang menagih saya bukan polisi, tapi Daeng Tompo sendiri, orang yang paling saya rugikan. Dia datang, bukan untuk menagih, tapi untuk bilang dia sudah mengampuni saya — dan tetap belanja di sini sampai dia meninggal."');
+    await say('📔 Om Yoh', '"Lama saya pikir itu kebaikan hatinya saja. Belakangan baru saya sadar, dia sendiri hanya meneruskan apa yang lebih dulu dia terima: Kristus sudah membayar lunas utang kita yang tidak pernah bisa kita bayar."');
     await say('📔 Om Yoh', '"Dari situ kau bisa bekerja tanpa harus membuktikan diri, berhasil tanpa membeli nama, dan memberi tanpa menghitung. Sisanya hanya pekerjaan. Kerjakan dengan jujur."');
     const i = await choose('you', '(Kau membuka buku catatan baru. Kalimat pertama yang kau tulis...)', [
       'Hari ini saya tidak perlu menang.',
@@ -438,6 +441,7 @@ export function installBab1921(api, core) {
     t.ph = 'end';
     api.save();
     api.updateHud();
+    await api.discuss(21);
     await finalScreen(en);
   }
 

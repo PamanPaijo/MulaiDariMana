@@ -293,3 +293,27 @@ export const CHAPTERS = {
   20: { title: 'BAB 20', name: 'Halaman Terakhir', sub: 'Yang datang saat kau tidak punya apa-apa lagi' },
   21: { title: 'BAB 21', name: 'Hari Biasa', sub: 'Mulai dari mana?' },
 };
+
+export const DISCUSS = {
+  1: 'Kalau kamu mau mulai usaha sekarang, tuliskan satu alasan jujur kenapa kamu mau melakukannya.',
+  2: 'Sebutkan satu masalah nyata yang kamu lihat di sekitarmu (keluarga, tetangga, teman) yang belum ada solusinya.',
+  3: 'Sebelum memutuskan jualan sesuatu, coba pikirkan 2 cara murah untuk mengecek apakah orang benar-benar mau beli.',
+  4: 'Ambil satu ide usaha sederhana (makanan, jasa, dll), coba hitung kasar: modal berapa, jual berapa, untung berapa per unit.',
+  5: 'Kalau modalmu sangat terbatas, usaha apa yang realistis kamu mulai minggu ini juga?',
+  6: 'Coba buat satu kalimat promosi untuk produk/usahamu yang jujur tapi tetap menarik.',
+  7: 'Coba buat aturan kecil untuk dirimu sendiri: hari apa kamu tetap istirahat meski usaha lagi ramai?',
+  8: 'Dari evaluasi rencana/bisnismu, satu hal apa yang akan kamu ubah bulan depan?',
+  9: 'Kalau kamu harus mengajak satu orang bekerja bareng, kriteria apa yang paling kamu utamakan dibanding sekadar "murah"?',
+  10: 'Buat satu aturan kerja yang menurutmu adil buat kamu dan orang yang kamu pimpin.',
+  11: 'Kalau ada tawaran modal tambahan, tiga pertanyaan apa yang akan kamu ajukan sebelum menerima?',
+  12: 'Kalau pemasukan usahamu tiba-tiba turun drastis bulan ini, tiga pengeluaran apa yang akan kamu potong lebih dulu?',
+  13: 'Sejauh ini, uang hasil usaha/kerjamu lebih banyak untuk diri sendiri atau sudah mulai untuk orang lain?',
+  14: 'Apa satu kelebihan usahamu yang membuat orang tetap pilih kamu walau ada pesaing lain?',
+  15: 'Apa yang akan kamu lakukan untuk pelanggan tetap di saat seperti itu?',
+  16: 'Coba hitung: kalau potongan komisinya 20%, apakah usahamu masih untung?',
+  17: 'Kalau suatu saat kamu harus menyerahkan usaha/tanggung jawabmu ke orang lain, persiapan apa yang perlu kamu lakukan dari sekarang?',
+  18: 'Apa satu kesalahan yang kamu alami yang ingin kamu pastikan tidak terulang pada orang yang kamu ajari?',
+  19: 'Kalau ada yang menawarkan jalan pintas untuk terlihat lebih sukses, apa yang akan kamu jawab?',
+  20: 'Satu hal apa yang ingin diingat orang darimu, selain hasil usahanya?',
+  21: 'Coba tulis satu kalimat pendek sebagai "prinsip usaha"-mu sendiri mulai sekarang.',
+};
