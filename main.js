@@ -878,6 +878,10 @@ function interactables() {
     if (!n.person.root.visible) continue;
     const ov = (S.chapter >= 19 ? bab6.talkOverride(n) : null) || (S.chapter >= 14 ? bab5.talkOverride(n) : null) || (S.chapter >= 9 ? bab4.talkOverride(n) : null) || (S.chapter >= 6 ? bab3.talkOverride(n) : null) || bab.talkOverride(n);
     if (ov) fn = ov;
+    // Saat tenaga kritis, interaksi dengan Mama selalu memulihkan energi.
+    // Override cerita per bab sebelumnya bisa menimpa talkMama dan membuat
+    // pemain terjebak dialog tanpa mendapat pemulihan.
+    if (n.kind === 'mama' && S.chapter !== 1 && S.energi < 20) fn = talkMama;
     if (!fn) continue;
     list.push({ x: n.x, z: n.z, label: `💬 ${n.def.name}`, fn, npc: n });
   }
@@ -888,10 +892,10 @@ function interactables() {
 let focus = null;
 function updateFocus() {
   focus = null;
-  let bd = 2.3;
   for (const it of interactables()) {
     const d = Math.hypot(it.x - player.x, it.z - player.z);
-    if (d < bd) { bd = d; focus = it; }
+    const range = it.range || 2.3;
+    if (d < range && (!focus || d < Math.hypot(focus.x - player.x, focus.z - player.z))) focus = it;
   }
   const act = $('btnAct');
   act.disabled = !focus || busy;

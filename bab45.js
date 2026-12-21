@@ -576,7 +576,7 @@ export function installBab45(api) {
   function interactables() {
     const list = [];
     if (S.chapter === 4) compPoints.forEach((p) => list.push({ x: p.x, z: p.z, label: `🛒 ${E().components[p.index].seller}`, fn: () => talkComp(p) }));
-    if (S.chapter === 5 && !svc && S.b5.day <= 3) list.push({ x: stallPoint.x, z: stallPoint.z, label: route() ? `🛵 Mulai ${K.ROUTE[S.topic].verb.toLowerCase()} (Hari ${S.b5.day})` : `🏪 Buka lapak (Hari ${S.b5.day})`, fn: openDay });
+    if (S.chapter === 5 && !svc && S.b5.day <= 3) list.push({ x: stallPoint.x, z: stallPoint.z, range: 3.6, label: route() ? `🛵 Mulai ${K.ROUTE[S.topic].verb.toLowerCase()} (Hari ${S.b5.day})` : `🏪 Buka lapak (Hari ${S.b5.day})`, fn: openDay });
     return list;
   }
 
